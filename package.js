@@ -1,0 +1,8 @@
+{
+  "name": "party-site",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.0.0"
+  }
+}
