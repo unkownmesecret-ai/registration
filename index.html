@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Party booking</title></head>
+<body>
+<h1>Party booking</h1>
+<p>Send <b>[PRICE] EGP</b> by InstaPay to <b>[YOUR-ADDRESS@instapay]</b>, then fill this in.</p>
+<form id="f">
+  <p>Name<br><input name="name" required maxlength="100"></p>
+  <p>Phone<br><input name="phone" type="tel" required placeholder="01xxxxxxxxx"></p>
+  <p>Screenshot of payment<br><input name="screenshot" type="file" accept="image/jpeg,image/png,image/webp" required></p>
+  <button>Register</button>
+</form>
+<p id="msg"></p>
+<script>
+f.onsubmit = async (e) => {
+  e.preventDefault();
+  const button = f.querySelector("button");
+  button.disabled = true;
+  msg.textContent = "Sending...";
+  try {
+    const res = await fetch("/api/register", { method: "POST", body: new FormData(f) });
+    msg.textContent = await res.text();
+    if (res.ok) f.reset();
+  } catch {
+    msg.textContent = "No connection. Please try again.";
+  }
+  button.disabled = false;
+};
+</script>
+</body>
+</html>
