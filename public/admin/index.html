@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Admin</title></head>
+<body>
+<h1>Registrations</h1>
+<p><input id="pass" type="password" placeholder="Admin password"> <button id="loadBtn">Load</button></p>
+<p id="msg"></p>
+<div style="overflow-x:auto">
+<table border="1" cellpadding="6">
+  <thead><tr><th>Name</th><th>Phone</th><th>Time (UTC)</th><th>Screenshot</th><th>Status</th><th>Action</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+</div>
+<script>
+const api = (path, options = {}) =>
+  fetch("/api/admin/" + path, { ...options, headers: { Authorization: pass.value } });
+
+function button(text, onclick) {
+  const b = document.createElement("button");
+  b.textContent = text;
+  b.onclick = onclick;
+  return b;
+}
+
+async function load() {
+  const res = await api("list");
+  rows.textContent = "";
+  if (!res.ok) { msg.textContent = await res.text(); return; }
+  const list = await res.json();
+  msg.textContent = list.length + " registrations";
+  for (const r of list) {
+    const tr = rows.insertRow();
+    for (const v of [r.name, r.phone, r.created_at]) tr.insertCell().textContent = v;
+    const shot = tr.insertCell();
+    shot.append(button("Show", async () => {
+      const img = await api("screenshot?id=" + r.id);
+      if (!img.ok) { msg.textContent = await img.text(); return; }
+      const el = document.createElement("img");
+      el.src = URL.createObjectURL(await img.blob());
+      el.width = 250;
+      shot.replaceChildren(el);
+    }));
+    tr.insertCell().textContent = r.status;
+    const action = tr.insertCell();
+    for (const [label, status] of [["Approve", "approved"], ["Reject", "rejected"]]) {
+      action.append(button(label, async () => {
+        const out = await api("status", { method: "POST", body: JSON.stringify({ id: r.id, status }) });
+        if (out.ok) load(); else msg.textContent = await out.text();
+      }));
+    }
+  }
+}
+loadBtn.onclick = load;
+</script>
+</body>
+</html>
