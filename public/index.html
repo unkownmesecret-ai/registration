@@ -1,19 +1,63 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Party booking</title></head>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Night, New Year’s Eve party</title>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0c0820;--panel:#1a1236;--gold:#ffc21f;--pink:#ff2e88;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:#fff;font:17px/1.5 Barlow,system-ui,sans-serif}
+main{max-width:480px;margin:auto;padding:0 16px 48px}
+.poster{display:block;width:calc(100% + 32px);margin:0 -16px}
+h2{font:400 28px/1.2 "Permanent Marker",cursive;margin:40px 0 16px;padding-bottom:6px;border-bottom:5px solid var(--gold);border-radius:0 60% 0 40%/0 8px 0 6px}
+.btn,button{display:block;width:100%;padding:14px;border:0;border-radius:10px;background:var(--gold);color:var(--night);font:400 20px "Permanent Marker",cursive;text-align:center;text-decoration:none;cursor:pointer}
+.top{margin-top:16px}
+.pay{background:var(--pink);color:#fff}
+.address{display:flex;gap:8px;align-items:center;justify-content:space-between;background:var(--panel);border-radius:10px;padding:10px 12px;margin-top:12px;overflow-wrap:anywhere}
+.address button{width:auto;flex:none;padding:6px 14px;font:600 15px Barlow,sans-serif}
+label{display:block;font-weight:600;margin-bottom:16px}
+input{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #5a4a8a;border-radius:10px;background:var(--panel);color:#fff;font:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button:disabled{opacity:.6}
+#msg{text-align:center;font-weight:600;color:var(--gold)}
+main{text-align:center}.address{justify-content:center;flex-wrap:wrap}input{text-align:center}input[type=file]{width:auto;max-width:100%;margin-left:auto;margin-right:auto}
+</style>
+</head>
 <body>
-<h1>Party booking</h1>
-<p>Send <b>[PRICE] EGP</b> by InstaPay to <b>[YOUR-ADDRESS@instapay]</b>, then fill this in.</p>
-<form id="f">
-  <p>Name<br><input name="name" required maxlength="100"></p>
-  <p>Phone<br><input name="phone" type="tel" required placeholder="01xxxxxxxxx"></p>
-  <p>Screenshot of payment<br><input name="screenshot" type="file" accept="image/jpeg,image/png,image/webp" required></p>
-  <button>Register</button>
-</form>
-<p id="msg"></p>
+<main>
+  <img class="poster" src="/poster.jpg" width="1024" height="1536" alt="Massive New Year’s Eve: The Last Night. December 31, 8 PM to 2 AM. Pool, color party, shawayaaaa, live DJ and challenges. Dress code casual. Tickets 800 EGP.">
+  <a class="btn top" href="#pay">Book your ticket, 800 EGP</a>
+
+  <h2 id="pay">1. Pay 800 EGP</h2>
+  <a class="btn pay" href="https://ipn.eg/S/yossif.abedallah/instapay/014tzB" target="_blank" rel="noopener">Pay with InstaPay</a>
+  <div class="address"><span>yossif.abedallah@instapay</span><button type="button" id="copy">Copy</button></div>
+  <p>Take a screenshot after you pay.</p>
+
+  <h2>2. Send your details</h2>
+  <p>One form for each guest.</p>
+  <form id="f">
+    <label>Name<input name="name" required maxlength="100" autocomplete="name"></label>
+    <label>Phone<input name="phone" type="tel" required placeholder="01xxxxxxxxx" autocomplete="tel"></label>
+    <label>Payment screenshot<input name="screenshot" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+    <button>Register</button>
+  </form>
+  <p id="msg" role="status"></p>
+</main>
 <script>
+copy.onclick = async () => {
+  try {
+    await navigator.clipboard.writeText("yossif.abedallah@instapay");
+    copy.textContent = "Copied";
+  } catch {
+    copy.textContent = "Hold to copy";
+  }
+};
 f.onsubmit = async (e) => {
   e.preventDefault();
+  if (f.screenshot.files[0].size > 4e6) { msg.textContent = "Screenshot must be under 4 MB."; return; }
   const button = f.querySelector("button");
   button.disabled = true;
   msg.textContent = "Sending...";
