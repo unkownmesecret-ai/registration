@@ -25,14 +25,16 @@ button:disabled{opacity:.6}
 #msg{text-align:center;font-weight:600;color:var(--gold)}
 main{text-align:center}.address{justify-content:center;flex-wrap:wrap}input{text-align:center}input[type=file]{width:auto;max-width:100%;margin-left:auto;margin-right:auto}
 main{max-width:600px}body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/poster.jpg) center/cover;opacity:.18;pointer-events:none}
+h1{font:400 44px/1.1 "Permanent Marker",cursive;color:var(--gold);margin:32px 0 8px}.price{font:700 1.15em Arial,sans-serif}
 </style>
 </head>
 <body>
 <main>
-  <img class="poster" src="/poster.jpg" width="1024" height="1536" alt="Massive New Year’s Eve: The Last Night. December 31, 8 PM to 2 AM. Pool, color party, shawayaaaa, live DJ and challenges. Dress code casual. Tickets 800 EGP.">
-  <a class="btn top" href="#pay">Book your ticket, 800 EGP</a>
+  <h1>The Last Night</h1>
+  <p>Massive New Year’s Eve<br>December 31, 8 PM to 2 AM<br>Dress code: casual</p>
+  <a class="btn top" href="#pay">Book your ticket, <span class="price">800 EGP</span></a>
 
-  <h2 id="pay">1. Pay 800 EGP</h2>
+  <h2 id="pay">1. Pay <span class="price">800 EGP</span></h2>
   <a class="btn pay" href="https://ipn.eg/S/yossif.abedallah/instapay/014tzB" target="_blank" rel="noopener">Pay with InstaPay</a>
   <div class="address"><span>yossif.abedallah@instapay</span><button type="button" id="copy">Copy</button></div>
   <p>Take a screenshot after you pay.</p>
