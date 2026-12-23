@@ -27,6 +27,9 @@ main{text-align:center}.address{justify-content:center;flex-wrap:wrap}input{text
 main{max-width:600px}body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/poster.jpg) center/cover;opacity:.18;pointer-events:none}
 h1{font:400 44px/1.1 "Permanent Marker",cursive;color:var(--gold);margin:32px 0 8px}.price{font:700 1.15em Arial,sans-serif}
 .deadline{color:var(--gold);font:700 19px Arial,sans-serif}
+#countdown{display:flex;justify-content:center;gap:8px;margin:12px 0}
+#countdown span{width:72px;padding:8px 0;border-radius:10px;background:var(--panel);font-size:13px}
+#countdown b{display:block;font:700 28px Arial,sans-serif;color:var(--gold)}
 </style>
 </head>
 <body>
@@ -34,6 +37,7 @@ h1{font:400 44px/1.1 "Permanent Marker",cursive;color:var(--gold);margin:32px 0 
   <h1>The Last Night</h1>
   <p>Massive New Year’s Eve<br>December 31, 8 PM to 2 AM<br>Dress code: casual</p>
   <p class="deadline">Deadline to register and pay: December 28</p>
+  <div id="countdown" role="timer"></div>
   <a class="btn top" href="#pay">Book your ticket, <span class="price">800 EGP</span></a>
 
   <h2 id="pay">1. Pay <span class="price">800 EGP</span></h2>
@@ -75,6 +79,18 @@ f.onsubmit = async (e) => {
   }
   button.disabled = false;
 };
+</script>
+<script>
+// end of December 28, Egypt time
+const deadline = new Date("2026-12-28T23:59:59+02:00");
+function tick() {
+  const s = Math.floor((deadline - Date.now()) / 1000);
+  if (s < 0) { countdown.textContent = "The deadline has passed"; return; }
+  const parts = [["days", s / 86400], ["hours", (s / 3600) % 24], ["minutes", (s / 60) % 60], ["seconds", s % 60]];
+  countdown.innerHTML = parts.map(([label, n]) => `<span><b>${Math.floor(n)}</b>${label}</span>`).join("");
+  setTimeout(tick, 1000);
+}
+tick();
 </script>
 </body>
 </html>
